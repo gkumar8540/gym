@@ -1,5 +1,5 @@
 <div class="main">
-<div class="about_banner_img"><img src="images/price.jpg" class="img-responsive" alt=""/></div>
+<div class="about_banner_img"><img src="images/tiger1.jpg" class="img-responsive" alt=""/></div>
 		 <div class="about_banner_wrap">
       	    <h1 class="m_11">Gallery</h1>
       	 </div>

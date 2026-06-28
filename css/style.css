@@ -1094,36 +1094,23 @@ span.m_date{
 	background: transparent url(../images/pic17.jpg) no-repeat center center;
 	margin-bottom: 5px;
 }
-.ca-item-2 .ca-icon{
-	background-image:url(../images/pic10.jpg);
+.ca-icon, .ca-icon1, .ca-icon2, .ca-icon3, .ca-icon4, .ca-icon5, .ca-icon6, .ca-icon7 {
+  width: 250px;
+  height: 200px;
+  background-size: cover;
+  background-position: center;
 }
-.ca-item-2 .ca-icon1{
-	background-image:url(../images/pic1.jpg);
-}
-.ca-item-2 .ca-icon2{
-	background-image:url(../images/pic13.jpg);
-}
-.ca-item-2 .ca-icon3{
-	background-image:url(../images/pic10.jpg);
-}
-.ca-item-2 .ca-icon4{
-	background-image:url(../images/pic13.jpg);
-}
-.ca-item-2 .ca-icon5{
-	background-image:url(../images/pic12.jpg);
-}
-.ca-item-2 .ca-icon6{
-	background-image:url(../images/pic11.jpg);
-}
-.ca-item-2 .ca-icon7{
-	background-image:url(../images/pic15.jpg);
-}
-.ca-item-3 .ca-icon{
-	background-image:url(../images/pic15.jpg);
-}
-.ca-item-4 .ca-icon{
-	background-image:url(../images/pic9.jpg);
-}
+
+/* Assign images directly */
+.ca-icon  { background-image: url("../images/ritik1.jpg"); }
+.ca-icon1 { background-image: url("../images/ritik2.jpg"); }
+.ca-icon2 { background-image: url("../images/manish.jpg"); }
+.ca-icon3 { background-image: url("../images/hardikp1.avif"); }
+.ca-icon4 { background-image: url("../images/virat2.jpg"); }
+.ca-icon5 { background-image: url("../images/tiger3.jpeg"); }
+.ca-icon6 { background-image: url("../images/tiger2.jpg"); }
+.ca-icon7 { background-image: url("../images/ritik1.jpg"); }
+
 .ca-content-wrapper{
 	background:ghostwhite;
 	position:absolute;
@@ -3321,6 +3308,7 @@ h4.title {
 	text-transform: uppercase;
 	border-bottom: 1px solid #ECECEC;
 	padding-bottom: 13px;
+	/*display: inline;*/
 }
 .login-page p {
 	color: #777;
@@ -3711,7 +3699,7 @@ span.m_26 {
 		color: #555;
 		margin: 0 0 10px;
 		display: inline-block;
-		border-bottom: 1px solid #00BFF0;
+		border-bottom: 1px solid #00f03c;
 		padding-bottom: 5px;
 	}
 	ul.items_list li{
@@ -3985,7 +3973,7 @@ span.m_26 {
 	.header-arrow a span {
 		width: 100px;
 		height: 25px;
-		background: url(../images/img-sprite.png) no-repeat -325px -421px;
+		background: url(../images/ritik1.jpg) no-repeat -325px -421px;
 	}
 }
 @media (max-width:320px){

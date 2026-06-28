@@ -1,8 +1,7 @@
-
 <div class="main" >
-<div class="about_banner_img"><img src="images/about_img.jpg" class="img-responsive" alt=""/></div>
+<div class="about_banner_img"><img src="images/hit2.jpg" class="img-responsive" alt=""/></div>
 		 <div class="about_banner_wrap">
-      	    <h1 class="m_11">Contact Us</h1>
+      	    <h1 class="m_11">Contact</h1>
       	 </div>
       	<div class="register-grids" >
       	  <div class="container" >
@@ -26,13 +25,13 @@
              </div>
              <div class="col-md-4 contact-top_right" >
 			  <h3 style="color:black;">contact info</h3>
-			  <p style="color:black;">Prince Gym
+			  <p style="color:black;">Golden Gym
               <br>Near banka mor
               <br>siwan
               <br>Petrol pump</p>
 			  <ul class="contact_info">
 			  	<li><i class="mobile"> </i><span>+1-854-086-5274</span></li>
-			  	<li><i class="message"> </i><span class="msg">info@princegym.com</span></li>
+			  	<li><i class="message"> </i><span class="msg">info@goldengym.com</span></li>
 			  </ul>
 	 		 </div>
       	  </div>

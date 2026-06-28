@@ -1,47 +1,54 @@
 <?php
-function getclasses(){
+function getclasses() {
     global $db;
-    $query="select * from classes";
-    $rs=$db->query($query);
-    return $rs->fetchAll();    
+    try {
+        $query = "SELECT * FROM classes";
+        $stmt = $db->prepare($query);
+        $stmt->execute();
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (PDOException $e) {
+        return false;
+    }
 }
 
-function signInCheck($email,$pwd){
+function signInCheck($email, $pwd) {
     global $db;
-    $query="select * from trainees where  cemail= '" .$email. "' and cpwd='".$pwd."'";
-    $rs=$db->query($query);
-    if($rs)
-    return $rs->fetch();    
-    else
-    return "";
+    try {
+        $query = "SELECT * FROM trainees WHERE cemail = :email";
+        $stmt = $db->prepare($query);
+        $stmt->bindParam(':email', $email);
+        $stmt->execute();
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
+
+        if ($user && password_verify($pwd, $user['cpwd'])) {
+            return $user;
+        } else {
+            return false;
+        }
+    } catch (PDOException $e) {
+        return false;
+    }
 }
 
-function getTraineeInfo($cemail){
+function insert($data) {
     global $db;
-    $query="select * from trainees where cemail = '".$cemail."'";
-    $rs=$db->query($query);
-    return $rs->fetch();    
+    try {
+        $query = "INSERT INTO trainees (cname, ccontact, cadd, cemail, cpwd) 
+                  VALUES (:cname, :ccontact, :cadd, :cemail, :cpwd)";
+        $stmt = $db->prepare($query);
+
+        // Secure password hashing
+        $hashedPwd = password_hash($data['cpwd'], PASSWORD_BCRYPT);
+
+        $stmt->bindParam(':cname', $data['cname']);
+        $stmt->bindParam(':ccontact', $data['ccontact']);
+        $stmt->bindParam(':cadd', $data['cadd']);
+        $stmt->bindParam(':cemail', $data['cemail']);
+        $stmt->bindParam(':cpwd', $hashedPwd);
+
+        return $stmt->execute();
+    } catch (PDOException $e) {
+        return false;
+    }
 }
-
-function getTrainerInfo($tid){
-    global $db;
-    $query="select * from trainers where tid = ".$tid;
-    $rs=$db->query($query);
-    return $rs->fetch();    
-}
-
-function insert($data){
-    global $db;
-    $query="insert into trainees (cname,ccontact,cadd,cemail,cpwd)
-     values ('"
-    .$data['cname']."','"
-    .$data['ccontact']."','"
-    .$data['cadd']."','"
-    .$data['cemail']."','"
-    .$data['cpwd']."')";
-    $rs=$db->exec($query);
-    return $rs;
-}
-
-
 ?>
